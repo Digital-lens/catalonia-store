@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كتالونيا ستور | Catalonia Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0b;--card:#161616;--line:#2c2c2c;--tx:#f5f5f5;--mut:#a3a3a3;--y:#ffb400;--o:#ff7a00;--g:linear-gradient(135deg,#ffc400,#ff7a00);--b:#0a56b8;--r:#d10a3a;--bg2:linear-gradient(90deg,#0a56b8,#d10a3a,#ff7a00);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Cairo,Tahoma,Arial,sans-serif;line-height:1.6}
+.wrap{max-width:1150px;margin:auto;padding:0 18px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#0b0b0bee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.25rem}
+.logo i{width:34px;height:34px;border-radius:9px;background:var(--g);display:grid;place-items:center;color:#000;font-style:normal;font-size:1.1rem}
+.logo small{display:block;font-size:.62rem;letter-spacing:.2em;color:var(--y);font-weight:700;line-height:1}
+nav a{color:var(--mut);text-decoration:none;margin-inline-start:18px;font-weight:700}
+nav a:hover{color:var(--y)}
+.hero{padding:70px 0 56px;background:radial-gradient(900px 380px at 80% -10%,#ff7a0033,transparent),radial-gradient(700px 300px at 10% 110%,#ffb40026,transparent)}
+.hero h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.2;margin:0 0 14px;font-weight:900}
+.hero h1 span{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);max-width:520px;font-size:1.1rem;margin:0 0 26px}
+.btn{display:inline-block;background:var(--g);color:#000;font:700 1rem Cairo,sans-serif;border:0;border-radius:12px;padding:11px 26px;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.perks{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.perks b{border:1px solid var(--line);border-radius:30px;padding:5px 16px;font-size:.88rem;color:var(--y);background:#ffffff08}
+h2.t{font-size:1.7rem;margin:46px 0 14px;font-weight:900}
+h2.t:after{content:"";display:block;width:54px;height:4px;border-radius:4px;background:var(--g);margin-top:6px}
+#chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.chip{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:30px;padding:6px 20px;font:700 .95rem Cairo,sans-serif;cursor:pointer}
+.chip.on{background:var(--g);color:#000;border-color:transparent}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;cursor:pointer;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:var(--y)}
+.im{aspect-ratio:1;border-radius:12px;background:#0f0f0f;display:grid;place-items:center;overflow:hidden}
+.im img{width:100%;height:100%;object-fit:cover}
+.im svg{width:70%}
+.card h3{font-size:1rem;margin:10px 4px 2px}
+.pr{color:var(--y);font-weight:900;font-size:1.15rem;margin:0 4px 4px}
+.mut{color:var(--mut)}
+footer{margin-top:70px;border-top:1px solid var(--line);padding:30px 0 12px;text-align:center;color:var(--mut)}
+#d{display:block;margin:22px auto 0;background:none;border:0;color:#1b1b1b;font-size:18px;letter-spacing:4px;cursor:default;padding:6px 18px}
+#ov{display:none;position:fixed;inset:0;z-index:20;background:#000c;padding:16px;overflow:auto}
+#ov.open{display:grid;place-items:center}
+.mod{background:var(--card);border:1px solid var(--line);border-radius:18px;width:100%;max-width:760px;position:relative}
+.det{display:grid;gap:12px;padding:20px}
+.det .big{max-height:380px}
+.ths{display:flex;gap:8px;flex-wrap:wrap}
+.ths img{width:58px;height:58px;object-fit:cover;border-radius:8px;cursor:pointer;border:1px solid var(--line)}
+.x{position:absolute;top:8px;inset-inline-start:12px;background:none;border:0;color:var(--tx);font-size:2rem;cursor:pointer;z-index:2}
+.adm{padding:22px;display:grid;gap:10px;max-width:440px;margin:auto}
+.adm.wide{max-width:none}
+.adm h3{margin:0;font-size:1.3rem}
+.adm label{font-weight:700;color:var(--y);font-size:.9rem}
+input{background:#0d0d0d;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:1rem Cairo,sans-serif;width:100%}
+input:focus{outline:2px solid var(--o)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;align-items:center;border:1px dashed var(--line);padding:12px;border-radius:12px}
+.prow{display:grid;grid-template-columns:2fr 110px 1.4fr auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.dl{background:#3a0f0f;color:#ff8a8a;border:1px solid #6b1f1f;border-radius:8px;padding:6px 12px;font:700 .85rem Cairo,sans-serif;cursor:pointer}
+.err{color:#ff8a8a;margin:0;min-height:1.4em}
+html.locked,html.locked body{overflow:hidden;height:100%}
+header{border-bottom:3px solid;border-image:var(--bg2) 1}
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 380px at 85% -10%,#0a56b866,transparent),radial-gradient(700px 320px at 5% 110%,#d10a3a55,transparent),radial-gradient(500px 260px at 60% 100%,#ff7a0033,transparent)}
+.hero .wrap{position:relative}
+.hs{position:absolute;inset-inline-end:-70px;bottom:-40px;width:min(680px,85%);opacity:.55;pointer-events:none;-webkit-mask-image:linear-gradient(to top,#000 45%,transparent);mask-image:linear-gradient(to top,#000 45%,transparent)}
+h2.t:after{background:var(--bg2)}
+.perks b:nth-child(1){border-color:var(--b);color:#7fb4ff}
+.perks b:nth-child(2){border-color:var(--r);color:#ff7d9c}
+.chip:hover{border-color:var(--b);background:#0a56b822}
+.chip.on{background:linear-gradient(90deg,var(--b),var(--r));color:#fff}
+.card:nth-child(odd):hover{border-color:var(--b)}
+.card:nth-child(even):hover{border-color:var(--r)}
+.stripe{height:6px;margin-top:70px;background:repeating-linear-gradient(90deg,var(--b) 0 40px,var(--r) 40px 80px)}
+footer{margin-top:0}
+#site{transform:scale(.97);opacity:0;transition:opacity .9s .3s,transform .9s .3s}
+html.opened #site{transform:none;opacity:1}
+#intro{position:fixed;inset:0;z-index:50;background:linear-gradient(#03060f,#0b1a3a 55%,#0b0b0b);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;overflow:hidden;touch-action:none;transition:transform .9s cubic-bezier(.77,0,.18,1)}
+#intro.drag{transition:none}
+#intro.gone{visibility:hidden;pointer-events:none}
+.stad{width:100%;max-width:880px;height:46vh;animation:zoom 14s ease-in-out infinite alternate}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+.ib{letter-spacing:.35em;color:var(--y);font-weight:700;font-size:.8rem;margin-top:8px}
+#intro h1{margin:2px 0;font-size:clamp(2.2rem,8vw,4rem);font-weight:900;background:var(--bg2);-webkit-background-clip:text;background-clip:text;color:transparent;animation:fu 1s .2s both}
+#intro p{margin:0 0 18px;color:#c9d3ea;animation:fu 1s .5s both}
+@keyframes fu{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+#go{background:none;border:0;color:#fff;font:700 1.05rem Cairo,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.ch{display:block;width:16px;height:16px;border-top:3px solid var(--y);border-left:3px solid var(--y);transform:rotate(45deg);animation:up 1.5s infinite;opacity:0}
+.ch+.ch{animation-delay:.25s}
+@keyframes up{0%{opacity:0;margin-top:10px}50%{opacity:1}100%{opacity:0;margin-top:-6px}}
+#go b{margin-top:10px}
+@media(prefers-reduced-motion:reduce){#intro,#site{transition:none}.stad,.ch{animation:none}}
+@media(max-width:640px){.prow{grid-template-columns:1fr 1fr}.prow b{grid-column:1/-1}nav{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="st1" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="16" height="8" fill="#0a56b8"/><rect y="8" width="16" height="8" fill="#d10a3a"/></pattern>
+<pattern id="st2" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="12" height="6" fill="#d10a3a"/><rect y="6" width="12" height="6" fill="#0a56b8"/></pattern>
+<radialGradient id="gl"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".3" stop-color="#ffd27a" stop-opacity=".5"/><stop offset="1" stop-color="#ffb400" stop-opacity="0"/></radialGradient>
+<linearGradient id="pt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b7733"/><stop offset="1" stop-color="#32a24c"/></linearGradient>
+<symbol id="nou" viewBox="0 0 800 450">
+<ellipse cx="400" cy="290" rx="392" ry="150" fill="#080e20"/>
+<ellipse cx="400" cy="272" rx="372" ry="150" fill="url(#st1)"/>
+<ellipse cx="400" cy="272" rx="372" ry="150" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="5"/>
+<ellipse cx="400" cy="260" rx="322" ry="122" fill="#080e20"/>
+<ellipse cx="400" cy="260" rx="314" ry="115" fill="url(#st2)"/>
+<ellipse cx="400" cy="252" rx="256" ry="89" fill="#0b1a10"/>
+<polygon points="230,218 570,218 628,284 172,284" fill="url(#pt)" stroke="#fff" stroke-opacity=".75" stroke-width="2"/>
+<path d="M400 218V284M206 240h40l-4 24h-46zM594 240h-40l4 24h46z" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.6"/>
+<ellipse cx="400" cy="251" rx="26" ry="11" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.6"/>
+<ellipse cx="400" cy="240" rx="270" ry="80" fill="url(#gl)" opacity=".3"/>
+<g stroke="#4a4f63" stroke-width="3"><path d="M70 200V78M150 150V60M650 150V60M730 200V78"/></g>
+<g fill="url(#gl)"><circle cx="70" cy="74" r="46"/><circle cx="150" cy="56" r="46"/><circle cx="650" cy="56" r="46"/><circle cx="730" cy="74" r="46"/></g>
+</symbol></defs></svg>
+<div id="intro">
+<svg class="stad" viewBox="0 0 800 450" aria-hidden="true"><use href="#nou"/></svg>
+<div class="ib">CATALONIA STORE</div>
+<h1>كتالونيا ستور</h1>
+<p>قمصان كرة القدم… من قلب الكامب نو</p>
+<button id="go" aria-label="اسحب للأعلى للدخول"><span class="ch"></span><span class="ch"></span><b>اسحب للأعلى للدخول</b></button>
+</div>
+<div id="site">
+<header><div class="wrap"><div class="logo"><i>C</i><div>كتالونيا ستور<small>CATALONIA STORE</small></div></div><nav><a href="#shop">المنتجات</a><a href="#about">من نحن</a></nav></div></header>
+
+<section class="hero"><svg class="hs" viewBox="0 0 800 450" aria-hidden="true"><use href="#nou"/></svg><div class="wrap">
+<h1>قمصان كرة القدم<br><span>بأسلوب البطلات</span></h1>
+<p>كتالونيا ستور وجهتك لأحدث قمصان الأندية والمنتخبات. اختر قميصك المفضل واطلبه بسهولة.</p>
+<a class="btn" href="#shop">تسوّق الآن</a>
+<div class="perks"><b>أحدث الموديلات</b><b>جودة عالية</b><b>طلب سريع عبر واتساب</b></div>
+</div></section>
+
+<main class="wrap">
+<h2 class="t" id="shop">المنتجات</h2>
+<div id="chips"></div>
+<div id="grid"></div>
+<h2 class="t" id="about">من نحن</h2>
+<p class="mut" style="max-width:640px">كتالونيا ستور متجر متخصص في بيع ملابس كرة القدم لعشّاق اللعبة، نوفّر لك قمصان الأندية والمنتخبات بأسعار مناسبة وخدمة سريعة.</p>
+</main>
+
+<div class="stripe"></div>
+<footer><div class="wrap">© كتالونيا ستور — جميع الحقوق محفوظة<button id="d" aria-label="•••">···</button></div></footer>
+
+</div>
+<div id="ov"></div>
+<script type="application/json" id="state">{"wa":"","products":[{"id":1,"name":"قميص برشلونة – الأساسي","price":150,"cat":"أندية","imgs":[],"color":"#a50044"},{"id":2,"name":"قميص ريال مدريد – الأساسي","price":150,"cat":"أندية","imgs":[],"color":"#e8e8e8"},{"id":3,"name":"قميص مانشستر سيتي","price":140,"cat":"أندية","imgs":[],"color":"#6cabdd"},{"id":4,"name":"قميص ليفربول","price":140,"cat":"أندية","imgs":[],"color":"#c8102e"},{"id":5,"name":"قميص المنتخب الليبي","price":120,"cat":"منتخبات","imgs":[],"color":"#1f7a3a"},{"id":6,"name":"قميص الأرجنتين","price":130,"cat":"منتخبات","imgs":[],"color":"#75aadb"}]}</script>
+<script>
+const S=JSON.parse(document.getElementById('state').textContent);
+S.products.forEach(p=>p.imgs=p.imgs||[]);
+const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const inp=(ph,t)=>{const i=el('input');i.placeholder=ph;if(t)i.type=t;return i};
+const col=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#ffb400';
+const shirt=c=>'<svg viewBox="0 0 100 100"><path d="M30 12 8 26l8 18 12-6v46h44V38l12 6 8-18L70 12c-3 8-9 12-20 12S33 20 30 12z" fill="'+c+'" stroke="#000" stroke-opacity=".35" stroke-width="2"/></svg>';
+let cat='الكل',dirty=false;
+
+function card(p){const a=el('article','card'),im=el('div','im');
+ if(p.imgs[0]){const i=new Image();i.src=p.imgs[0];i.alt=p.name;im.append(i)}else im.innerHTML=shirt(col(p.color));
+ a.append(im,el('h3','',p.name),el('div','pr',p.price+' د.ل'));a.onclick=()=>show(p);return a}
+
+function list(){const cs=['الكل',...new Set(S.products.map(p=>p.cat).filter(Boolean))];if(!cs.includes(cat))cat='الكل';
+ const ch=$('#chips');ch.replaceChildren();
+ cs.forEach(c=>{const b=el('button','chip'+(c===cat?' on':''),c);b.onclick=()=>{cat=c;list()};ch.append(b)});
+ const g=$('#grid');g.replaceChildren();
+ const L=S.products.filter(p=>cat==='الكل'||p.cat===cat);
+ if(!L.length)g.append(el('p','mut','لا توجد منتجات حاليًا.'));
+ L.forEach(p=>g.append(card(p)))}
+
+function modal(n){const o=$('#ov');o.replaceChildren();const m=el('div','mod');m.append(n);o.append(m);o.className='open';o.onclick=e=>{if(e.target===o)close()}}
+function close(){const o=$('#ov');o.className='';o.replaceChildren()}
+
+function show(p){const d=el('div','det'),big=el('div','im big');
+ const setI=s=>{big.replaceChildren();if(s){const i=new Image();i.src=s;big.append(i)}else big.innerHTML=shirt(col(p.color))};setI(p.imgs[0]);
+ const th=el('div','ths');if(p.imgs.length>1)p.imgs.forEach(s=>{const i=new Image();i.src=s;i.onclick=()=>setI(s);th.append(i)});
+ const x=el('div');x.append(el('h2','',p.name),el('div','pr',p.price+' د.ل'),el('p','mut',p.cat||''));
+ const w=(S.wa||'').replace(/\D/g,'');
+ if(w){const a=el('a','btn','اطلب عبر واتساب');a.href='https://wa.me/'+w+'?text='+encodeURIComponent('مرحبًا، أريد طلب: '+p.name);a.target='_blank';a.rel='noopener';x.append(a)}
+ else x.append(el('p','mut','للطلب تواصل معنا مباشرة.'));
+ const c=el('button','x','×');c.onclick=close;d.append(c,big,th,x);modal(d)}
+
+const comp=f=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,700/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.8))};i.onerror=()=>r(null);i.src=fr.result};fr.onerror=()=>r(null);fr.readAsDataURL(f)});
+
+function login(){const f=el('div','adm');f.append(el('h3','','دخول الإدارة'));
+ const i=inp('كلمة السر','password'),e=el('p','err'),b=el('button','btn','دخول');
+ const go=()=>{if(i.value==='2020')panel();else{e.textContent='كلمة السر غير صحيحة';i.value=''}};
+ b.onclick=go;i.onkeydown=k=>{if(k.key==='Enter')go()};f.append(i,e,b);modal(f);i.focus()}
+
+function panel(){const f=el('div','adm wide');const x=el('button','x','×');x.onclick=close;f.append(x,el('h3','','إدارة المتجر'));
+ const w=inp('مثال: 218912345678');w.value=S.wa||'';w.oninput=()=>{S.wa=w.value;dirty=true};
+ f.append(el('label','','رقم واتساب لاستقبال الطلبات'),w,el('label','','إضافة منتج جديد'));
+ const nf=el('div','row'),n=inp('اسم المنتج'),pr=inp('السعر (د.ل)','number'),ct=inp('التصنيف: أندية / منتخبات'),fi=inp('','file');fi.multiple=true;fi.accept='image/*';
+ const add=el('button','btn','إضافة');
+ add.onclick=async()=>{if(!n.value.trim()||pr.value==='')return;add.textContent='...';const imgs=[];for(const fl of fi.files){const d=await comp(fl);if(d)imgs.push(d)}
+  S.products.unshift({id:Date.now(),name:n.value.trim(),price:+pr.value,cat:ct.value.trim(),imgs,color:'#ffb400'});dirty=true;list();panel()};
+ nf.append(n,pr,ct,fi,add);f.append(nf,el('label','','المنتجات الحالية'));
+ S.products.forEach(p=>{const r=el('div','prow');r.append(el('b','',p.name+(p.imgs.length?' ('+p.imgs.length+' صور)':'')));
+  const pi=inp('','number');pi.value=p.price;pi.onchange=()=>{p.price=+pi.value;dirty=true;list()};
+  const fa=inp('','file');fa.multiple=true;fa.accept='image/*';fa.title='إضافة صور';
+  fa.onchange=async()=>{for(const fl of fa.files){const d=await comp(fl);if(d)p.imgs.push(d)}dirty=true;list();panel()};
+  const dl=el('button','dl','حذف');dl.onclick=()=>{if(confirm('حذف هذا المنتج؟')){S.products=S.products.filter(q=>q!==p);dirty=true;list();panel()}};
+  r.append(pi,fa,dl);
+  if(p.imgs.length){const cl=el('button','dl','مسح الصور');cl.onclick=()=>{p.imgs=[];dirty=true;list();panel()};r.append(cl)}
+  f.append(r)});
+ const msg=el('p','err'),sv=el('button','btn','حفظ ونشر التغييرات');sv.onclick=()=>save(msg);f.append(msg,sv);modal(f)}
+
+async function save(msg){msg.style.color='#a3a3a3';msg.textContent='جارٍ الحفظ…';
+ let a=null;try{a=await window.claude.use('artifact')}catch(e){}
+ if(!a){msg.style.color='#ff8a8a';msg.textContent='الحفظ متاح فقط لصاحب الموقع من داخل حسابه.';return}
+ const c=document.documentElement.cloneNode(true);
+ ['#chips','#grid','#ov'].forEach(s=>c.querySelector(s).replaceChildren());c.documentElement.className='locked';const ci=c.querySelector('#intro');ci.removeAttribute('style');ci.removeAttribute('class');
+ c.querySelector('#state').textContent=JSON.stringify(S).replace(/</g,'\\u003c');
+ try{await a.publish('<!doctype html>\n'+c.outerHTML)}catch(e){msg.style.color='#ff8a8a';msg.textContent='تعذّر الحفظ، حاول مرة أخرى.'}}
+
+$('#d').onclick=login;
+(function(){const h=document.documentElement,it=$('#intro');let y0=null,dy=0,done=false;
+function open(){if(done)return;done=true;it.classList.remove('drag');it.style.transform='translateY(-101%)';h.classList.remove('locked');h.classList.add('opened');scrollTo(0,0);setTimeout(()=>it.classList.add('gone'),1000)}
+addEventListener('wheel',e=>{if(!done&&e.deltaY>8)open()},{passive:true});
+addEventListener('keydown',e=>{if(!done&&['ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();open()}});
+it.addEventListener('touchstart',e=>{y0=e.touches[0].clientY;dy=0;it.classList.add('drag')},{passive:true});
+it.addEventListener('touchmove',e=>{if(y0==null)return;dy=y0-e.touches[0].clientY;if(dy>0)it.style.transform='translateY('+(-dy)+'px)'},{passive:true});
+it.addEventListener('touchend',()=>{it.classList.remove('drag');if(dy>70)open();else it.style.transform='';y0=null;dy=0});
+$('#go').onclick=open})();
+list();
+</script>
+</body>
+</html>
